@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amelia — UI/UX designer</title>
+<meta name="claude:search" content="A one-page personal site for a UI/UX designer, styled as a 1960s French film title card. Red and blue uppercase letters appear on black one letter of the alphabet at a time until the full introduction is spelled out, ending on a link to get in touch. Hovering the blue name shows a portrait photo, and the blue words underline as you point at them. Also called a title sequence intro, kinetic type landing page or portfolio splash.">
+<meta name="description" content="Hi, I'm Amelia. I'm a UI/UX designer currently working at Snacks Design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500&display=block" rel="stylesheet">
+<style>
+:root{--red:#e5171c;--blue:#29a6d9;--black:#000;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--black)}
+body{display:grid;place-items:center;min-height:100svh;padding:24px;overflow:hidden;cursor:default;
+  font-family:"IBM Plex Sans",system-ui,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased}
+.card{text-align:center;color:var(--red);text-transform:none;letter-spacing:.08em;
+  font-size:clamp(20px,3.33vw,48px);line-height:1.4}
+.line{display:block;white-space:nowrap}
+.blue{color:var(--blue)}
+.c{visibility:hidden}
+.c.on{visibility:visible}
+a,button{position:relative;color:inherit;text-decoration:none;outline:none}
+/* pill-centering: ok (inline word button, no padding or background) */
+button{font:inherit;letter-spacing:inherit;background:none;border:0;padding:0;cursor:pointer}
+a.blue,a.lit,button.blue{color:var(--blue)}
+/* Underline glitches in from the left on hover (stuttering length, jitter, red/blue split) and glitches out toward the right on leave (.ul-out, added by script) */
+a::after,button::after{content:"";position:absolute;left:0;right:.08em;bottom:.02em;height:.08em;background:currentColor;
+  transform:scaleX(0);transform-origin:right}
+.card.done .ul-out::after{transform-origin:right;animation:ulGlitchOut .26s steps(1,end) both}
+@keyframes ulGlitchOut{
+  0%  {transform:scaleX(1);  translate:0;box-shadow:-1px 0 var(--red),1px 0 var(--blue)}
+  15% {transform:scaleX(.7); translate:4px 0;box-shadow:-3px 1px var(--red),3px -1px var(--blue)}
+  30% {transform:scaleX(.9); translate:-5px 0}
+  45% {transform:scaleX(.4); translate:6px 0;opacity:.6}
+  62% {transform:scaleX(.6); translate:-7px 0;opacity:1;box-shadow:-4px 1px var(--red),4px -1px var(--blue)}
+  80% {transform:scaleX(.15);translate:8px 0}
+  100%{transform:scaleX(0);  translate:0;box-shadow:none}
+}
+.card.done :is(a,button):is(:hover,:focus-visible)::after,.card.done button[aria-expanded=true]::after{transform:scaleX(1);transform-origin:left;
+  animation:ulGlitch .32s steps(1,end) both}
+@keyframes ulGlitch{
+  0%  {transform:scaleX(.25);translate:-6px 0;box-shadow:-4px 1px var(--red),4px -1px var(--blue)}
+  14% {transform:scaleX(.6); translate:5px 0}
+  28% {transform:scaleX(.35);translate:-3px 0;opacity:.6}
+  42% {transform:scaleX(.85);translate:4px 0;opacity:1;box-shadow:-2px 1px var(--red),2px -1px var(--blue)}
+  58% {transform:scaleX(.7); translate:-2px 0}
+  74% {transform:scaleX(1);  translate:1px 0;box-shadow:-1px 0 var(--red),1px 0 var(--blue)}
+  100%{transform:scaleX(1);  translate:0;box-shadow:none}
+}
+/* Photo that appears when hovering AMELİA. Enters with a quick glitch: sliced, jittering, red/blue split. */
+.photo{position:fixed;left:0;top:0;width:clamp(150px,17vw,240px);height:auto;aspect-ratio:1;object-fit:cover;
+  pointer-events:none;visibility:hidden;z-index:2;filter:grayscale(1)}
+.photo.show{visibility:visible;animation:glitch .32s both}
+@keyframes glitch{
+  0%  {clip-path:inset(0 -16px 72% -16px);  translate:-12px 0;filter:grayscale(1) drop-shadow(-7px 0 var(--red)) drop-shadow(7px 0 var(--blue))}
+  14% {clip-path:inset(38% -16px 34% -16px);translate:10px 0}
+  28% {clip-path:inset(78% -16px 0 -16px);  translate:-6px 0}
+  42% {clip-path:inset(8% -16px 52% -16px); translate:7px 0;opacity:.75}
+  56% {clip-path:inset(0 -16px);          translate:-3px 0;opacity:1;filter:grayscale(1) drop-shadow(-3px 0 var(--red)) drop-shadow(3px 0 var(--blue))}
+  72% {clip-path:inset(44% -16px 40% -16px);translate:4px 0}
+  86% {clip-path:inset(0 -16px);          translate:-1px 0;filter:grayscale(1) drop-shadow(-1px 0 var(--red)) drop-shadow(1px 0 var(--blue))}
+  100%{clip-path:inset(0 -16px);          translate:0;filter:grayscale(1)}
+}
+.photo.show{animation-timing-function:steps(1,end)}
+/* Exit: glitches out the same way, then collapses to a thin slice */
+.photo.show.leaving{animation:glitchOut .26s steps(1,end) both}
+@keyframes glitchOut{
+  0%  {clip-path:inset(0 -16px);            translate:0;filter:grayscale(1) drop-shadow(-2px 0 var(--red)) drop-shadow(2px 0 var(--blue))}
+  15% {clip-path:inset(30% -16px 45% -16px);translate:6px 0;filter:grayscale(1) drop-shadow(-4px 0 var(--red)) drop-shadow(4px 0 var(--blue))}
+  30% {clip-path:inset(0 -16px 60% -16px);  translate:-9px 0}
+  45% {clip-path:inset(65% -16px 5% -16px); translate:8px 0;opacity:.8}
+  60% {clip-path:inset(20% -16px 70% -16px);translate:-12px 0;opacity:1;filter:grayscale(1) drop-shadow(-7px 0 var(--red)) drop-shadow(7px 0 var(--blue))}
+  78% {clip-path:inset(48% -16px 48% -16px);translate:14px 0}
+  100%{clip-path:inset(50% -16px 50% -16px);translate:0;opacity:0}
+}
+@media (prefers-reduced-motion:reduce){a::after,button::after,.card.done :is(a,button)::after{transition:none;animation:none !important}.photo.show,.photo.show.leaving{animation:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:700px){.card{font-size:24px;line-height:34px}}
+@media (max-width:340px){.card{font-size:20px;line-height:28px}}
+</style>
+</head>
+<body>
+<main>
+  <h1 class="sr">Hi, I'm Amelia.</h1>
+  <p class="sr">I'm a UI/UX designer currently working at Snacks Design. If you'd like to see my work or learn more about what I do, don't hesitate to</p>
+  <div class="card" id="card"></div>
+  <img class="photo" id="photo" src="amelia.jpg" alt="Photo of Amelia" width="512" height="512">
+</main>
+<script>
+{
+  // Where "REACH OUT." points.
+  const EMAIL = 'ahudson01@gmail.com';
+
+  // Blue words. AMELİA. shows a photo on hover and is blue from the start; SNACKS DESİGN. and REACH OUT. are links that turn blue when the reveal ends.
+  const LINKS = {
+    'AMELİA.':        { id: 'amelia', photo: true, label: 'Amelia, show photo' },
+    'SNACKS DESİGN.': { id: 'snacks', href: 'https://snacksdesign.com', label: 'Snacks Design (opens in a new tab)', blank: true },
+    'REACH OUT.':     { id: 'out', href: 'mailto:' + EMAIL, label: 'Reach out by email' },
+  };
+
+  // Line breaks from the Figma frames. [brackets] = blue link from the start; {braces} = link that turns blue at the end.
+  const DESKTOP = ["HI, I'M [AMELİA.]","I'M A UI/UX DESIGNER","CURRENTLY WORKING AT","{SNACKS DESİGN.}","IF YOU'D LIKE TO SEE MY WORK","OR LEARN MORE ABOUT WHAT I DO,","DON'T HESITATE TO","{REACH OUT.}"];
+  const MOBILE = ["HI, I'M [AMELİA.]","I'M A UI/UX","DESIGNER","CURRENTLY","WORKING AT","{SNACKS DESİGN.}","IF YOU'D LIKE","TO SEE MY WORK","OR LEARN MORE","ABOUT WHAT I DO,","DON'T HESITATE","TO {REACH OUT.}"];
+
+  const STEP = 140, HOLD_A = 300, HOLD_LINK = 500;
+  const card = document.getElementById('card');
+  const mq = matchMedia('(max-width:700px)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let timers = [], done = false;
+
+  const key = ch => ch === 'İ' ? 'I' : (/[A-Z]/.test(ch) ? ch : '~'); // '~' sorts after Z: punctuation last
+  const chars = s => [...s].map(ch => ch === ' ' ? ' ' : `<span class="c" aria-hidden="true" data-k="${key(ch)}">${ch}</span>`).join('');
+
+  const anchor = (txt, cls) => {
+    const L = LINKS[txt];
+    if (L.photo) return `<button type="button" id="${L.id}" class="${cls}" aria-label="${L.label}" aria-expanded="false">${chars(txt)}</button>`;
+    const nt = L.blank ? ' target="_blank" rel="noopener"' : '';
+    return `<a id="${L.id}" class="${cls}" href="${L.href}"${nt} aria-label="${L.label}">${chars(txt)}</a>`;
+  };
+
+  // Photo hover: follows the cursor over AMELİA.; on focus or tap it sits above the word.
+  const photo = document.getElementById('photo');
+  const fine = matchMedia('(hover:hover) and (pointer:fine)');
+  const shown = () => photo.classList.contains('show') && !photo.classList.contains('leaving');
+  // Underline exit: remember when an underline is showing, glitch it out once nothing holds it any more.
+  function ulOn(el){ if (done) { el.classList.remove('ul-out'); el.dataset.ul = '1'; } }
+  function ulOff(el){
+    if (!el.dataset.ul) return;
+    if (el.matches(':hover, :focus-visible') || el.getAttribute('aria-expanded') === 'true') return;
+    delete el.dataset.ul;
+    if (still.matches) return;
+    el.classList.remove('ul-out'); void el.offsetWidth; el.classList.add('ul-out');
+  }
+  function bindUl(el){
+    el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') ulOn(el); });
+    el.addEventListener('pointerleave', () => ulOff(el));
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) ulOn(el); });
+    el.addEventListener('blur', () => ulOff(el));
+    el.addEventListener('animationend', e => { if (e.animationName === 'ulGlitchOut') el.classList.remove('ul-out'); });
+  }
+
+  function showPhoto(on, btn){
+    if (btn) { btn.setAttribute('aria-expanded', on); on ? ulOn(btn) : ulOff(btn); }
+    if (on) { photo.classList.remove('leaving'); photo.classList.add('show'); return; }  // re-entering mid-exit restarts the entrance
+    if (!shown()) return;
+    if (still.matches) return photo.classList.remove('show');
+    photo.classList.add('leaving');                     // glitch out, then hide on animationend
+  }
+  photo.addEventListener('animationend', e => {
+    if (e.animationName === 'glitchOut') photo.classList.remove('show', 'leaving');
+  });
+  function placeAt(x, y){
+    const s = photo.offsetWidth || 200, pad = 12;
+    let left = x + 24, top = y - s - 24;                 // up and to the right of the cursor
+    if (left + s > innerWidth - pad) left = x - s - 24;  // flip left near the right edge
+    if (top < pad) top = y + 24;                         // drop below near the top edge
+    photo.style.transform = `translate(${Math.round(left)}px,${Math.round(top)}px)`;
+  }
+  function placeOver(btn){
+    const r = btn.getBoundingClientRect(), s = photo.offsetWidth || 200;
+    const left = Math.min(Math.max(r.left + r.width / 2 - s / 2, 12), innerWidth - s - 12);
+    const top = r.top - s - 16 < 12 ? r.bottom + 16 : r.top - s - 16;
+    photo.style.transform = `translate(${Math.round(left)}px,${Math.round(top)}px)`;
+  }
+  function bindPhoto(btn){
+    btn.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && done) { placeAt(e.clientX, e.clientY); showPhoto(true, btn); } });
+    btn.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && done) placeAt(e.clientX, e.clientY); });
+    btn.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') showPhoto(false, btn); });
+    btn.addEventListener('focus', () => { finish(); if (!fine.matches || btn.matches(':focus-visible')) { placeOver(btn); showPhoto(true, btn); } });
+    btn.addEventListener('blur', () => showPhoto(false, btn));
+    btn.addEventListener('click', e => {                 // touch: tap to toggle
+      if (fine.matches) return;
+      const on = !shown();
+      placeOver(btn); showPhoto(on, btn);
+    });
+    btn.addEventListener('keydown', e => { if (e.key === 'Escape') showPhoto(false, btn); });
+  }
+
+  function render(){
+    const lines = mq.matches ? MOBILE : DESKTOP;
+    card.innerHTML = lines.map(l => '<span class="line">' +
+      l.replace(/\[([^\]]+)\]|\{([^}]+)\}|([^[{]+)/g, (m, blue, link, plain) =>
+        blue ? anchor(blue, 'blue') : link ? anchor(link, '') : chars(plain)) + '</span>').join('');
+    card.querySelectorAll('a').forEach(a => a.addEventListener('focus', finish));
+    card.querySelectorAll('a, button').forEach(bindUl);
+    bindPhoto(card.querySelector('#amelia'));
+  }
+
+  function finish(){
+    timers.forEach(clearTimeout); timers = [];
+    card.querySelectorAll('.c').forEach(c => c.classList.add('on'));
+    card.querySelectorAll('a:not(.blue)').forEach(a => a.classList.add('lit'));
+    card.classList.add('done');
+    done = true;
+  }
+
+  function play(){
+    timers.forEach(clearTimeout); timers = []; done = false;
+    card.classList.remove('done');
+    card.querySelectorAll('.c').forEach(c => c.classList.remove('on'));
+    card.querySelectorAll('a:not(.blue)').forEach(a => a.classList.remove('lit'));
+    if (still.matches) return finish();
+    const keys = [...new Set([...card.querySelectorAll('.c')].map(c => c.dataset.k))].sort();
+    let t = 400;
+    keys.forEach((k, i) => {
+      timers.push(setTimeout(() => card.querySelectorAll(`.c[data-k="${k}"]`).forEach(c => c.classList.add('on')), t));
+      t += STEP + (i === 0 ? HOLD_A : 0);
+    });
+    timers.push(setTimeout(finish, t + HOLD_LINK));
+  }
+
+  // Click anywhere: skip to the end while playing, replay once finished.
+  document.addEventListener('click', e => {
+    if (e.target.closest('a,button')) return;
+    if (shown()) return showPhoto(false, card.querySelector('#amelia'));
+    done ? play() : finish();
+  });
+  mq.addEventListener('change', () => { render(); finish(); });
+
+  render();
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(play);
+}
+</script>
+</body>
+</html>
