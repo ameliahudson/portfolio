@@ -6,6 +6,9 @@
 <title>Amelia — UI/UX designer</title>
 <meta name="claude:search" content="A one-page personal site for a UI/UX designer, styled as a 1960s French film title card. Red and blue uppercase letters appear on black one letter of the alphabet at a time until the full introduction is spelled out, ending on a link to get in touch. Hovering the blue name shows a portrait photo, and the blue words underline as you point at them. Also called a title sequence intro, kinetic type landing page or portfolio splash.">
 <meta name="description" content="Hi, I'm Amelia. I'm a UI/UX designer currently working at Snacks Design.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500&display=block" rel="stylesheet">
@@ -77,8 +80,8 @@ a::after,button::after{content:"";position:absolute;left:0;right:.08em;bottom:.0
 }
 @media (prefers-reduced-motion:reduce){a::after,button::after,.card.done :is(a,button)::after{transition:none;animation:none !important}.photo.show,.photo.show.leaving{animation:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media (max-width:700px){.card{font-size:24px;line-height:34px}}
-@media (max-width:340px){.card{font-size:20px;line-height:28px}}
+/* Phones: 32px / 45px (Figma "Mobile B"); shrinks on narrow phones so the longest line still fits */
+@media (max-width:700px){.card{font-size:clamp(18px,calc(9.6vw - 5px),32px);line-height:1.4}}
 </style>
 </head>
 <body>
